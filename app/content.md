@@ -26,6 +26,9 @@
   - I love tinkering, but sometimes things should just work; automatically
   - so, if you'd like, I'd offer...
 
+
+^ 6 min ^
+
 - title
   # (a practical guide to)
   # Service automation
@@ -62,7 +65,10 @@
       - deploy this presentation
 
   - Actively used alternatives (mobile apps, web apps, technologies)
+  
+  - A few words on Nix(OS)
 
+^ 7 min ^
 
 - Explain Docker using a Dockerfile for this presentation:
   ```Dockerfile
@@ -77,49 +83,47 @@
   ```
   - Effectively a separate PC you reconstruct from nothing
   - One lie: It's not a separate PC, but makes the mental model easy
+- Summary: No more "works on my machine"
 
 - Explian Git
   - Git: Versionized code repositories 
   - GitHub: One (of many) providers to offer storing these [github]
   - Forgejo: FOSS alternative 
   - GitHub Actions [github_actions]
-  -    
   ```yaml
-  name: Build and test
+    name: Build and test
 
-  on:
-    - push
+    on:
+      - push
 
-  jobs:
-    build:
-      runs-on: ubuntu-latest
-      strategy:
-        matrix:
-          node: ['lts/*', 'latest']
+    jobs:
+      build:
+        runs-on: ubuntu-latest
+        strategy:
+          matrix:
+            node: ['lts/*', 'latest']
 
-      steps:
-      - name: Checkout repository
-        uses: actions/checkout@v6
-        with:
-          fetch-depth: 2 
+        steps:
+        - name: Checkout repository
+          uses: actions/checkout@v6
 
-      - name: Set up Node.js ${{ matrix.node }}
-        uses: actions/setup-node@v6
-        with:
-          node-version: ${{ matrix.node }}
+        - name: Set up Node.js ${{ matrix.node }}
+          uses: actions/setup-node@v6
+          with:
+            node-version: ${{ matrix.node }}
 
-      - name: Install dependencies
-        run: npm ci
+        - name: Install dependencies
+          run: npm ci
 
-      - name: Run the tests
-        run: npm test -- --coverage
+        - name: Build the project
+          run: npm run build
 
-      - name: Upload coverage to Codecov
-        uses: codecov/codecov-action@v5
-        if: ${{ matrix.node }} == 'lts/*'
-        with:
-            token: ${{ secrets.CODECOV_TOKEN }}
+        - name: Run the tests
+          run: npm test -- --coverage
   ```
+- Summary: No more "tests work on my machine"
+
+^ 9 min ^
 
 - Explain Renovate
   ```json
@@ -139,10 +143,18 @@
   Ta-da: Pull Requests
   [Renovate]
 
+  Built-in Support for quite a lot:
+  `artifactory, aws-eks-addon, aws-machine-image, aws-rds, azure-bicep-resource, azure-pipelines-tasks, azure-tags, bazel, bitbucket-server-tags, bitbucket-tags, bitrise, buildpacks-registry, cdnjs, clojure, conan, conda, cpan, crate, custom, dart, dart-version, deb, deno, devbox, docker, dotnet-version, endoflife-date, flutter-version, forgejo-releases, forgejo-tags, galaxy, galaxy-collection, git-refs, git-tags, gitea-releases, gitea-tags, github-release-attachments, github-releases, github-runners, github-tags, gitlab-packages, gitlab-releases, gitlab-tags, glasskube-packages, go, golang-version, gradle-version, hackage, helm, hermit, hex, hexpm-bob, java-version, jenkins-plugins, jsr, kubernetes-api, maven, nextcloud, node-version, npm, nuget, orb, packagist, pod, puppet-forge, pypi, python-version, repology, rpm, ruby-version, rubygems, sbt-package, sbt-plugin, terraform-module, terraform-provider, typst, unity3d, unity3d-packages`
+
+  [renovate_details]
+
+  Which is super neat, since we've defined this pipeline earlier...
+
   If I'm feeling bold:
   [renovate-autoupdate]
+- Summary: No more "I can't keep up with updates"
 
-
+^ 4 min ^
 
 - Explain Terraform
     - Declarative programming (instead of imperative)
@@ -165,11 +177,19 @@
       }
       ```
 
+      - `terraform plan`
+
+      - `terraform apply`
+
     - In action: https://github.com/mahn-ke/repos/blob/main/infrastructure/modules/subdomain/infrastructure/subdomain.tf#L5-L10
   
     - deliberately break production by changing IP:
       - open actions and see plan and apply
+- Summary: 
 
+^ 6 min ^
+
+#### TODO: Timing
 - Let's deploy this presentation:
   - https://github.com/mahn-ke/repos/tree/main/infrastructure -> open `service.tf`
   - change to subdomain
@@ -190,41 +210,46 @@
   - automatic version updates for non-breaking changes
     - emails if they fail
 
-- On Alternatives
-  List of software replacements:
-  - Google Photos -> immich [immich]
-  - Google Drive -> Nextcloud [nextcloud]
-  - GMail -> all-inkl [mails]
-  - FitX -> wger [wger]
-  - TeamViewer -> RustDesk [rustdesk]
-  - Twitter -> Tiny Tiny RSS [ttrss]
-
-  - Statuspage (Atlassian) -> UptimeKuma [uptimekuma]
-  - Heroku / AWS -> Portainer [portainer]
-  - Sentry -> glitchtip [glitchtip]
-      - Sentry Client Compatible!
-  - Elasticsearch/Kibana -> Seq [seq]
-  - Firebase -> gotifier [gotifiger]
-  - Single Sign-On -> Keycloak [keycloak]
-
-  - Paperless [paperless]
-
-  - klimmbimm / frills
-  - gameservers allow-list for friends
-  - game releases ical
-  - training iceal
-  - IRC
-  - Matrix
-  - hackertours pretix plugin 
-
-  - Pretix
-  - Gamereleases
-  - IRC
-  - Matrix
-
-
 - A few words on Nix(OS)
   - Explain Nix
     - Imagine Terraform for your apps
+    - Show local nix usage
   - Explain NixOS
     - Imagine Terraform for your system; with bootable ISOs
+    - Show ISO build of it
+
+
+- On Alternatives:
+- Paperless [paperless]
+
+Pick a list:
+List of software replacements:
+- Google Photos -> immich [immich]
+- Google Drive -> Nextcloud [nextcloud]
+- GMail -> all-inkl [mails]
+- FitX -> wger [wger]
+- TeamViewer -> RustDesk [rustdesk]
+- Twitter -> Tiny Tiny RSS [ttrss]
+
+- Statuspage (Atlassian) -> UptimeKuma [uptimekuma]
+- Heroku / AWS -> Portainer [portainer]
+- Sentry -> glitchtip [glitchtip]
+    - Sentry Client Compatible!
+- Elasticsearch/Kibana -> Seq [seq]
+- Firebase -> gotifier [gotifiger]
+- Single Sign-On -> Keycloak [keycloak]
+
+- klimmbimm / frills
+- gameservers allow-list for friends
+- game releases ical
+- training iceal
+- IRC
+- Matrix
+- hackertours pretix plugin
+^ 10 min ^
+
+---
+
+the future is you
+
+be the change you want to see
