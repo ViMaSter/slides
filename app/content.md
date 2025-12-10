@@ -1,11 +1,10 @@
-
-I don't know how you got into development,
-- It all starts with a problem...
-  - I was 6 and liked games; but without Internet
-  - Remember PC magazines? [magazines]
-  - They had demos. [0_screenfun] 
-  - And I parents with no issues letting me stay indoors way too long [1_problem]
-  - And that's how that rabbit hole started
+- I don't know how you got into development,
+  - It all starts with a problem...
+    - I was 6 and liked games; but without Internet
+    - Remember PC magazines? [magazines]
+    - They had demos. [0_screenfun] 
+    - And I parents with no issues letting me stay indoors way too long [1_problem]
+    - And that's how that rabbit hole started
 
 - It all starts with a problem...
   - Who here uses tracking blockers?
@@ -25,170 +24,207 @@ I don't know how you got into development,
   - Let's start at plan, go to monitor"
   - Which is super interesting, unless I'm doing my taxes or wanna check my next doctors appointment
   - I love tinkering, but sometimes things should just work; automatically
-  - so, if you'd like, I'd offer a practical guide to
+  - so, if you'd like, I'd offer...
 
----  
-# (a practical guide to)
-# Service automation
+- title
+  # (a practical guide to)
+  # Service automation
 
-I have fun playing big companies against themselves:
-...one’s own medicine is always the hardest to swallow.
----
+  I have fun playing big companies against themselves:
+  ...one’s own medicine is always the hardest to swallow.
 
-Toil SRE book [SRE]
-<p>
-    <a href="https://sre.google/sre-book/eliminating-toil">Reducing toil (SRE Book)</a>
-</p>
-<blockquote>
-    If a human operator needs to touch your system during normal operations, you have a bug. The definition of normal changes as your systems grow.<br>
-    <small>— Carla Geisser, Google SRE</small>
-</blockquote>
+- standing on the shoulders of giants
+  Toil SRE book [SRE]
+  <p>
+      <a href="https://sre.google/sre-book/eliminating-toil">Reducing toil (SRE Book)</a>
+  </p>
+  <blockquote>
+      If a human operator needs to touch your system during normal operations, you have a bug. The definition of normal changes as your systems grow.<br>
+      <small>— Carla Geisser, Google SRE</small>
+  </blockquote>
 
----
-
-Questionaire:
-- Who here writes software?
-- Who has heard of Infrastructure-as-code?
-- Who has written of infrastructure-as-code?
-- Who has used Terraform?
-- Who has used NixOS?
+  Questionaire:
+  - Who here writes software?
+  - Who has heard of Infrastructure-as-code?
+    - If we imagine, that I either need to plug in a server or go to Hetzner and buy one in my browser, code does this for me
+  - Who has written infrastructure-as-code?
+  - Who has used Terraform?
+  - Who has used NixOS?
 
 - Table of contents:
-- Explain
-    - Docker
-    - Git / GitHub / GitHub Actions
-    - Terraform
+  - Explain
+      - Docker
+      - Git / GitHub / GitHub Actions
+      - Renovate
+      - Terraform
 
-- What do I want
-  - 7 latest daily
-  - 4 latest weekly
-  - 12 latest monthly
-  - 1 per year
-  backups
-- One-click restores
-- Automatic version updates
-- 
+  - Let's
+      - deploy this presentation
 
-- Keycloak
+  - Actively used alternatives (mobile apps, web apps, technologies)
 
-- Let's
-    - deploy this presentation
-      - https://github.com/mahn-ke/repos/tree/main/infrastructure -> open `service.tf`
-      - change to subdomain
-      - open actions tab
-      - see that terraform wants to create a repo
-      - creates a file
-      - collapse section
-      - explain why used
-    - dump entire directory in it
-    - store a backup
-    - apply a backup
-
-
-- Renovate
-
-- Explain NixOS
-
-- Actively used alternatives (mobile apps, web apps, technologies)
 
 - Explain Docker using a Dockerfile for this presentation:
-```Dockerfile
-FROM node:25-alpine
+  ```Dockerfile
+  FROM node:25-alpine
 
-WORKDIR /app
-COPY ./ /app
+  WORKDIR /app
+  COPY ./ /app
 
-RUN npm ci
+  RUN npm ci
 
-CMD ["npm", "run", "start"]
-```
-- Effectively a separate PC you reconstruct from nothing
-- One lie: It's not a separate PC, but makes the mental model easy
+  CMD ["npm", "run", "start"]
+  ```
+  - Effectively a separate PC you reconstruct from nothing
+  - One lie: It's not a separate PC, but makes the mental model easy
 
-- # about: GitHub Actions
-- Git: Versionized code repositories 
-- GitHub: One (of many) providers to offer storing these [github]
-- Forgejo: FOSS alternative 
-- GitHub Actions [github_actions]
--    
-```yaml
-name: Build and test
+- Explian Git
+  - Git: Versionized code repositories 
+  - GitHub: One (of many) providers to offer storing these [github]
+  - Forgejo: FOSS alternative 
+  - GitHub Actions [github_actions]
+  -    
+  ```yaml
+  name: Build and test
 
-on:
-  - push
+  on:
+    - push
 
-jobs:
-  build:
-    runs-on: ubuntu-latest
-    strategy:
-      matrix:
-        node: ['lts/*', 'latest']
+  jobs:
+    build:
+      runs-on: ubuntu-latest
+      strategy:
+        matrix:
+          node: ['lts/*', 'latest']
 
-    steps:
-    - name: Checkout repository
-      uses: actions/checkout@v6
-      with:
-        fetch-depth: 2 
+      steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 2 
 
-    - name: Set up Node.js ${{ matrix.node }}
-      uses: actions/setup-node@v6
-      with:
-        node-version: ${{ matrix.node }}
+      - name: Set up Node.js ${{ matrix.node }}
+        uses: actions/setup-node@v6
+        with:
+          node-version: ${{ matrix.node }}
 
-    - name: Install dependencies
-      run: npm ci
+      - name: Install dependencies
+        run: npm ci
 
-    - name: Run the tests
-      run: npm test -- --coverage
+      - name: Run the tests
+        run: npm test -- --coverage
 
-    - name: Upload coverage to Codecov
-      uses: codecov/codecov-action@v5
-      if: ${{ matrix.node }} == 'lts/*'
-      with:
-          token: ${{ secrets.CODECOV_TOKEN }}
-```
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@v5
+        if: ${{ matrix.node }} == 'lts/*'
+        with:
+            token: ${{ secrets.CODECOV_TOKEN }}
+  ```
+
+- Explain Renovate
+  ```json
+  // renovate.json
+  {
+    "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+    "extends": [
+      "config:recommended"
+    ]
+  }
+  ```
+
+  ```sh
+  npx renovate
+  ```
+
+  Ta-da: Pull Requests
+  [Renovate]
+
+  If I'm feeling bold:
+  [renovate-autoupdate]
+
+
 
 - Explain Terraform
     - Declarative programming (instead of imperative)
     - Describe what you want to have, not how you get there
-    - see
-      - https://github.com/mahn-ke/repos/blob/main/infrastructure/modules/oauth_client/main.tf#L21-L38
-      - https://github.com/mahn-ke/repos/blob/main/infrastructure/modules/oauth_client/main.tf#L77-L81
+
+    - Let's say I want a subdomain imperatively:  
+      https://kas.all-inkl.com/schnittstelle/dokumentation/phpdoc/packages/API%20Funktionen.html
+
+    - Let's say I want a subdomain declaratively:
+      ```tf
+      locals {
+        subdomain_label = replace(basename(dirname(path.cwd)), "-", ".")
+      }
+
+      resource "allinkl_dns" "subdomain" {
+        zone_host   = "mahn.ke"
+        record_type = "A"
+        record_name = local.subdomain_label
+        record_data = "88.99.215.101"
+      }
+      ```
+
+    - In action: https://github.com/mahn-ke/repos/blob/main/infrastructure/modules/subdomain/infrastructure/subdomain.tf#L5-L10
+  
+    - deliberately break production by changing IP:
+      - open actions and see plan and apply
+
+- Let's deploy this presentation:
+  - https://github.com/mahn-ke/repos/tree/main/infrastructure -> open `service.tf`
+  - change to subdomain
+  - open actions tab
+  - see that terraform wants to create a repo
+  - creates a file
+  - collapse section
+  - explain why used
+
+  - What do I want
+  - Ideally after 1 line of code and dumping the existing code...
+  - automated backups
+    - 7 latest daily
+    - 4 latest weekly
+    - 12 latest monthly
+    - 1 per year
+  - one-click restores
+  - automatic version updates for non-breaking changes
+    - emails if they fail
+
+- On Alternatives
+  List of software replacements:
+  - Google Photos -> immich [immich]
+  - Google Drive -> Nextcloud [nextcloud]
+  - GMail -> all-inkl [mails]
+  - FitX -> wger [wger]
+  - TeamViewer -> RustDesk [rustdesk]
+  - Twitter -> Tiny Tiny RSS [ttrss]
+
+  - Statuspage (Atlassian) -> UptimeKuma [uptimekuma]
+  - Heroku / AWS -> Portainer [portainer]
+  - Sentry -> glitchtip [glitchtip]
+      - Sentry Client Compatible!
+  - Elasticsearch/Kibana -> Seq [seq]
+  - Firebase -> gotifier [gotifiger]
+  - Single Sign-On -> Keycloak [keycloak]
+
+  - Paperless [paperless]
+
+  - klimmbimm / frills
+  - gameservers allow-list for friends
+  - game releases ical
+  - training iceal
+  - IRC
+  - Matrix
+  - hackertours pretix plugin 
+
+  - Pretix
+  - Gamereleases
+  - IRC
+  - Matrix
 
 
-- Explain NixOS
-
-
-- Hosting this presentation using my repo
-    - Add this to repo:
-
-List of software replacements:
-- Google Photos -> immich [immich]
-- Google Drive -> Nextcloud [nextcloud]
-- GMail -> all-inkl [mails]
-- FitX -> wger [wger]
-- TeamViewer -> RustDesk [rustdesk]
-- Twitter -> Tiny Tiny RSS [ttrss]
-
-- Statuspage (Atlassian) -> UptimeKuma [uptimekuma]
-- Heroku / AWS -> Portainer [portainer]
-- Sentry -> glitchtip [glitchtip]
-    - Sentry Client Compatible!
-- Elasticsearch/Kibana -> Seq [seq]
-- Firebase -> gotifier [gotifiger]
-- Single Sign-On -> Keycloak [keycloak]
-
-- Paperless [paperless]
-
-- klimmbimm / frills
-- gameservers allow-list for friends
-- game releases ical
-- training iceal
-- IRC
-- Matrix
-- hackertours pretix plugin 
-
-- Pretix
-- Gamereleases
-- IRC
-- Matrix
+- A few words on Nix(OS)
+  - Explain Nix
+    - Imagine Terraform for your apps
+  - Explain NixOS
+    - Imagine Terraform for your system; with bootable ISOs
