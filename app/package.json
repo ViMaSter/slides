@@ -9,7 +9,7 @@
   "license": "MIT",
   "scripts": {
     "test": "gulp test",
-    "start": "gulp serve",
+    "start": "gulp serve --host 0.0.0.0 --port 8000",
     "build": "gulp build"
   },
   "author": {
