@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+		<title>reveal.js</title>
+
+		<link rel="stylesheet" href="dist/reset.css">
+		<link rel="stylesheet" href="dist/reveal.css">
+		<link rel="stylesheet" href="dist/theme/black.css">
+
+		<!-- Theme used for syntax highlighted code -->
+		<link rel="stylesheet" href="plugin/highlight/monokai.css">
+		<style>
+			a {
+				color: #FF7F00 !important;
+			}
+			section {
+				background: rgb(42 43 45) rgb(22, 24, 28) !important;
+			}
+		</style>
+	</head>
+	<body>
+		<div class="reveal">
+			<div class="slides">
+				<section data-background="hsl(26deg 76% 5%)">
+					<h1>Reducing Toil</h1>
+					<p>
+						<a href="https://sre.google/sre-book/eliminating-toil">Reducing toil (SRE Book)</a>
+					</p>
+					<blockquote>
+						If a human operator needs to touch your system during normal operations, you have a bug. The definition of normal changes as your systems grow.<br>
+						<small>— Carla Geisser, Google SRE</small>
+					</blockquote>
+				</section>
+				<section>
+					<h2>Goals 'n Gotchas</h2>
+					<section>
+						<h3>Offer convenience while controlling data at rest</h3>
+						<p>
+							as long as I don't run my own ISP,<br />I won't control data in transit (CCCIX? 👀)
+						</p>
+					</section>
+					<section>
+						<h3>for 1 person using this</h3>
+					</section>
+					<section>
+						<h3>on 1 physical compute instance server</h3>
+					</section>
+					<section><br>
+						<h3>while running Windows</h3>
+						<ul>
+							<li>Yes, I know.</li>
+							<li>First project was an interface between an MMO I've played and Discord</li>
+							<li>Required Windows and on-board GPU</li>
+							<li>Plenty of PowerShell, WSL hacks</li>
+						</ul>
+					</section>
+					<section>
+						<h3>with CI/CD on GitHub.com</h3>
+					</section>
+					<section>
+						<h3>and per-service database instances</h3>
+						<ul>
+							<li>containerized postgres is not great</li>
+							<li>upgrade overhead</li>
+							<li>compute overhead</li>
+						</ul>
+					</section>
+					<section>
+						<h3>that keep running during backups</h3>
+						<ul>
+							<li>Opposes <a href="https://www.postgresql.org/docs/current/backup-file.html">the official PostgreSQL docs</a></li>
+							<li>Fine when restoring to same binary</li>
+							<li>not fine when upgrading Postgres / migrate</li>
+							<li style="white-space: nowrap;">Upgrades require manual labor anyway so ¯\_(ツ)_/¯</li>
+						</ul>
+					</section>
+				</section>
+				<section>
+					<h2>Status quo</h2>
+					<section>
+						<h2>Where am I right now?</h2>
+					</section>
+					<section>
+						<h3>One-line service onboarding</h3>
+						<ol>
+							<li style="white-space: nowrap;">Add <code><span style="color: #90caf9;">[service-name]</span></code> to <a href="https://github.com/mahn-ke/repos">github.com/mahn-ke/repos</a></li>
+							<li>Wait 2 min</li>
+							<li>
+								Receive 
+								<ul>
+									<li>
+										<span>GitHub repo that takes docker-compose.yml</span>
+									</li>
+									<li>
+										<span style="white-space: nowrap; color: #90caf9;">https://<code>[service-name]</code>.by.vincent.mahn.ke/</span> serving first port
+									</li>
+									<li>
+										<span>Auto-renewing free SSL Certificate</span>
+									</li>
+									<li>Automated backups of docker volumes...</li>
+								</ul>
+							</li>
+						</ol>
+					</section>
+					<section>
+						<h3>Backups</h3>
+						<ul>
+							<li>1 of last day</li>
+							<li>7 of last week</li>
+							<li>4 of last month</li>
+							<li>12 of last year</li>
+						</ul>
+						<br /><br />
+						<ul style="font-size: 80%;">
+							<li style="white-space: nowrap;">Oldest backup is deleted when new backup is created</li>
+							<li style="white-space: nowrap;">Ability to manually create "tagged backups"<br /> before risky operations</li>
+						</ul>
+					</section>
+					<section>
+						<h3>...that can actually be restored</h3>
+						<ol>
+							<li>Input timestamp of backup</li>
+							<li>See which backup will be restored and approve</li>
+							<li>Wait 5 min</li>
+							<li>Service serves specified backup</li>
+						</ol>
+					</section>
+				</section>
+				<section>
+					<h2>Inventory (subdomains)</h2>
+					<section>
+						<ol>
+							<li>SSO (Keycloak)</li>
+							<li>Terraform backend (via PostgreSQL)</li>
+							<li>Uptime monitoring (Uptime Kuma)</li>
+							<li>Digital document management (Paperless-Ngx)</li>
+							<li>Personal cloud storage (Nextcloud)</li>
+							<li>Push notifications (Gotify)</li>
+							<li>Photo management (Immich)</li>
+							<li>RSS feed (Tiny Tiny RSS)</li>
+						</ol>
+					</section>
+					<section>
+						<ol start="9">
+							<li>IRC bouncer (znc)</li>
+							<li>Matrix server (Synapse)</li>
+							<li>Media server (Jellyfin)</li>
+							<li>TeamViewer alternative (RustDesk)</li>
+							<li>Logging sink (Seq)</li>
+						</ol>
+					</section>
+				</section>
+				<section>
+					<h2 style="white-space: nowrap;">Inventory (Node.js scriplets)</h2>
+					<section>
+						<ol>
+							<li>Backup trigger</li>
+							<li>Folding-at-home watchdog</li>
+							<li>Game releases .ical generator</li>
+							<li>MyFitnessPal + FitX -> Google Sheet exporter</li>
+						</ol>
+					</section>
+				</section>
+			</div>
+		</div>
+
+		<script src="dist/reveal.js"></script>
+		<script src="plugin/notes/notes.js"></script>
+		<script src="plugin/markdown/markdown.js"></script>
+		<script src="plugin/highlight/highlight.js"></script>
+		<script>
+			// More info about initialization & config:
+			// - https://revealjs.com/initialization/
+			// - https://revealjs.com/config/
+			Reveal.initialize({
+				hash: true,
+
+				// Learn about plugins: https://revealjs.com/plugins/
+				plugins: [ RevealMarkdown, RevealHighlight, RevealNotes ]
+			});
+		</script>
+	</body>
+</html>
