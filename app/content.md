@@ -57,11 +57,30 @@ Questionaire:
 - Explain
     - Docker
     - Git / GitHub / GitHub Actions
-    - Keycloak
     - Terraform
+
+- What do I want
+  - 7 latest daily
+  - 4 latest weekly
+  - 12 latest monthly
+  - 1 per year
+  backups
+- One-click restores
+- Automatic version updates
+- 
+
+- Keycloak
 
 - Let's
     - deploy this presentation
+      - https://github.com/mahn-ke/repos/tree/main/infrastructure -> open `service.tf`
+      - change to subdomain
+      - open actions tab
+      - see that terraform wants to create a repo
+      - creates a file
+      - collapse section
+      - explain why used
+    - dump entire directory in it
     - store a backup
     - apply a backup
 

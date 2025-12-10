@@ -207,7 +207,20 @@ gulp.task('qunit', () => {
         name: 'test-server'
     }
 
-    let server = connect.server( serverConfig )
+    let server = connect.server( {
+        ...serverConfig,
+        middleware: function() {
+            return [ function(req, res, next) {
+                if (req.url === '/healthz') {
+                    res.statusCode = 200;
+                    res.setHeader('Content-Type', 'text/plain');
+                    res.end('ok');
+                } else {
+                    next();
+                }
+            } ];
+        }
+    } )
 
     let testFiles = glob.sync('test/*.html' )
 
@@ -302,7 +315,18 @@ gulp.task('serve', () => {
         root: root,
         port: port,
         host: host,
-        livereload: true
+        livereload: true,
+        middleware: function() {
+            return [ function(req, res, next) {
+                if (req.url === '/healthz') {
+                    res.statusCode = 200;
+                    res.setHeader('Content-Type', 'text/plain');
+                    res.end('ok');
+                } else {
+                    next();
+                }
+            } ];
+        }
     })
 
     const slidesRoot = root.endsWith('/') ? root : root + '/'
