@@ -4,7 +4,7 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 
-        <title>reveal.js</title>
+        <title>Service Automation</title>
 
         <link rel="stylesheet" href="dist/reset.css">
         <link rel="stylesheet" href="dist/reveal.css">
@@ -35,6 +35,7 @@
                     <h1>Hello!<h1>
                         <aside class="notes">
                             I don't know how you got into development,<br />
+                            <b>**CLICK**</b>
                         </aside>
                     </section>
                 </section>
@@ -65,6 +66,7 @@
                         <img src="assets/1_problem.png">
 <aside class="notes">
 - 20 years later, I made games and now software for a living
+<b>**CLICK**</b>
 </aside>
                     </section>
                 </section>
@@ -107,9 +109,11 @@
                     <section>
                         <h1>That's why I like this.<br />You offer solutions.</h1>
 <aside class="notes">
-- You'll see I already used a few things I've learned from here, so please keep being awesome.<br />
-- It's interesting, because I see the same thing at work; migrated from on-prem to Azure... now back?
-- Digital governance/sovereignity (Datenhoheit/Bestimmung über die Daten) is already a thing at work<br />
+- learned things already<br />
+- you will see in presentation<br />
+- keep being awesome<br />
+- same thing at work; migrated from on-prem to Azure... now back?
+- Digital governance/sovereignity (Datenhoheit/Bestimmung über die Daten)<br />
 - Luckily there's abstract models we can use to solve this problem: <b>**CLICK**</b>
 </aside>
                     </section>
@@ -119,10 +123,6 @@
 - GitLab has this "DevOps definition: [gitlab]"<br />
 - Let's start at plan, go to monitor"<br />
 - I love tinkering, but sometimes things should just work; automatically<br />
-- but now I'm doing it at home too<br />
-- and here I'm "eating your own dogfood"<br />
-- BUILDING things in a fun way is one thing<br />
-- USING things in a fun way is another<br />
 - Which is super interesting <b>**CLICK**</b>
 </aside>
                     </section>
@@ -130,6 +130,10 @@
                         <h1>That's great.<br />If that's my job.</h1>
                         <aside class="notes">
 If I get something from doing it.<br />
+- but now I'm doing it at home too<br />
+- and here I'm "eating your own dogfood"<br />
+- BUILDING things in a fun way is one thing<br />
+- USING things in a fun way is another<br />
 Unless I'm doing my taxes or wanna check my next doctors appointment<br />
 - so, if you'd like, I'd like to offer...<b>**CLICK**</b>
                         </aside>
@@ -140,7 +144,7 @@ Unless I'm doing my taxes or wanna check my next doctors appointment<br />
 <aside class="notes">
 DON'T CLICK AWAY, READ FIRST<br />
 I have fun playing big companies against themselves:<br />
-...one’s own medicine is always the hardest to swallow.
+...one’s own medicine is always the hardest to swallow.<b>**CLICK**</b>
 </aside>
                 </section>
                 <section>
@@ -206,6 +210,10 @@ Nice, so... <b>**CLICK**</b><br />
                     </section>
                 </section>
                 <section>
+                    <aside class="notes">
+<b>READ SLIDES</b><br />
+<b>**CLICK**</b>
+                    </aside>
                     <h2>What's the plan?</h2>
                     <div style="font-size: 1em; display: flex; justify-content: space-between; align-items: center; gap: 2em;">
                         <div style="width: 50%;">
@@ -233,7 +241,7 @@ Nice, so... <b>**CLICK**</b><br />
                                     <li>Web services</li>
                                 </ul><br /><br /><br />
                             </li>
-                            <li>A few words on Nix(OS)</li>
+                            <li style="opacity: 0.7;font-style: italic;">A few words on Nix(OS)</li>
                         </ul>
                     </div>
                 </section>
@@ -287,6 +295,7 @@ Nice, so... <b>**CLICK**</b><br />
         <li>Or a cache?</li>
         <li>We can use docker-compose for that</li>
         <li><b>READ SLIDES</b></li>
+        <li><b>**CLICK**</b></li>
     </ul>
 </aside>
 <br/>
@@ -423,7 +432,7 @@ Need to test your app looks the same before it goes live?<br />
 Want to stop coworkers from breaking the build?<br />
 Want to deploy automatically when code is merged?<br />
 Wanna check for vulnerabilities every hour and generate a report?<br />
-Wanna check for updates?<br />
+<b>Wanna check for updates?</b><br />
 <b>**CLICK**</b>
 </aside>
 </aside>
@@ -434,12 +443,17 @@ Wanna check for updates?<br />
                     </section>
                 </section>
                 <section>
-                    <aside class="notes">
-Put this in your repo, run this command, voila:
-<b>**CLICK**</b>
-</aside>
                     <h2>about: Renovate</h2>
                     <section>
+                    <aside class="notes">
+Well, that's where Renovate comes in...<br />
+<b>**CLICK**</b><br />
+We can create a simple file...<br />
+<b>Read the file</b><br />
+<b>**CLICK**</b><br />
+Run this command<br />
+<b>**CLICK**</b>
+</aside>
                         <div class="fragment">
                         A file named <pre style="display: inline;">/renovate.json</pre>
                         <pre><code data-trim data-noescape>
@@ -510,18 +524,19 @@ Pro-active inventory of out-of-date things, if we put in the extra mile auto-upd
                     </section>
                 </section>
                 <section>
+                    <h2>about: Terraform</h2>
+                    <section>
                     <aside class="notes">
 Next up: Terraform; for terraform a quick definition:
-<b>**CLICK**</b>
+<b>**CLICK**</b></aside></section>
+                    <section>
+                        <p><b>Declarative</b> programming, rather than <b>imperative</b></p>
+                        <p>Describe what you <b>want to have</b>, not <b>how you get</b> there</p>
+                        <aside class="notes">
 <b>READ SLIDE</b>
 what does that mean exactly?
 <b>**CLICK**</b>
                     </aside>
-                    <h2>about: Terraform</h2>
-                    <section></section>
-                    <section>
-                        <p><b>Declarative</b> programming, rather than <b>imperative</b></p>
-                        <p>Describe what you <b>want to have</b>, not <b>how you get</b> there</p>
                     </section>
                     <section>
                     <aside class="notes">
@@ -566,11 +581,11 @@ OPEN API EXAMPLE
                     </section>
                     <section>
                     <aside class="notes">
-PHP Pseudo-Code example:
-FOR EVERY PROJECT?! Tedious!
-What if my password changes
-What if my IP changes
-How do I deploy that helper script?
+PHP Pseudo-Code example:<br />
+FOR EVERY PROJECT?! Tedious!<br />
+What if my password changes<br />
+What if my IP changes<br />
+How do I deploy that helper script?<br />
 Wouldn't it be great if I could just... <b>**CLICK**</b> have a definition file like so...
                     </aside>
                             <pre style="height: 75vh"><code data-trim data-noescape>
@@ -649,7 +664,8 @@ we can look at it in action<br />
   CHANGE IP<br />
   GO TO ACTIONS<br />
   SEE PLAN RUN<br />
-  SEE APPLY RUN
+  SEE APPLY RUN<br />
+  <b>**CLICK**</b>
                     </aside>
                             This seems too good to be true, so...<br />
                             <br />
@@ -658,7 +674,8 @@ we can look at it in action<br />
                     <section>
                     <aside class="notes">
 single-source of truth and actively applied record<br />
-fidgeting is allowed, but a recurring job or push kills it
+fidgeting is allowed, but a recurring job or push kills it<br />
+  <b>**CLICK**</b>
                     </aside>
                         <h1>No more<br />"Why do I need<br/>this again?"</h1>
                     </section>
@@ -722,7 +739,8 @@ This would be great time for a break, the next stuff would be more off-the-cuff:
   4. switch to prepared plan:<br />
     1. show that repo gets created https://github.com/mahn-ke/repos/actions/runs/20119341776/job/57735951862#step:8:584<br />
     2. show that rules that prevents me from auto-merging is created: https://github.com/mahn-ke/repos/actions/runs/20119341776/job/57735951862#step:8:625<br />
-    3. show that terraform in the repo gets created: https://github.com/mahn-ke/repos/actions/runs/20119341776/job/57735951862#step:8:1473
+    3. show that terraform in the repo gets created: https://github.com/mahn-ke/repos/actions/runs/20119341776/job/57735951862#step:8:1473<br />
+    <b>**CLICK**</b>
                     </aside>
                     <h2>Ich hab’ da mal was vorbereitet</h2>
                     <ul>
@@ -733,6 +751,10 @@ This would be great time for a break, the next stuff would be more off-the-cuff:
                 <section>
                     <h2>A few words on Nix</h2>
                     <section>
+                        <aside class="notes">
+<b>READ FILE</b><br />
+<b>**CLICK**</b>
+                        </aside>
                         <p>Remember Terraform? Imagine this for every tool you need.</p>
                         <pre><div
         style="color: #cccccc;background-color: #1f1f1f;font-family: 'Fira Mono Bold', Consolas, 'Courier New', monospace, Menlo, Monaco, 'Courier New', monospace;"><span style="color: #cccccc;">{ </span><span style="color: #9cdcfe;">pkgs</span><span
