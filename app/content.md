@@ -20,9 +20,9 @@
   - and here I'm "eating your own dogfood"
   - BUILDING things in a fun way is one thing
   - USING things in a fun way is another
+  - Which is super interesting, unless I'm doing my taxes or wanna check my next doctors appointment
   - GitLab has this "DevOps definition: [gitlab]"
   - Let's start at plan, go to monitor"
-  - Which is super interesting, unless I'm doing my taxes or wanna check my next doctors appointment
   - I love tinkering, but sometimes things should just work; automatically
   - so, if you'd like, I'd offer...
 
@@ -31,20 +31,25 @@
 
 - title
   # (a practical guide to)
-  # Service automation
+  # Service automation: Maintenance at scale
 
   I have fun playing big companies against themselves:
   ...one’s own medicine is always the hardest to swallow.
 
-- standing on the shoulders of giants
-  Toil SRE book [SRE]
+- standing on the shoulders of giants 
+- Toil SRE book [SRE]
   <p>
-      <a href="https://sre.google/sre-book/eliminating-toil">Reducing toil (SRE Book)</a>
   </p>
+  <ul>
+      <li><a href="https://sre.google/sre-book/eliminating-toil">Reducing toil (SRE Book)</a>
   <blockquote>
       If a human operator needs to touch your system during normal operations, you have a bug. The definition of normal changes as your systems grow.<br>
       <small>— Carla Geisser, Google SRE</small>
-  </blockquote>
+  </blockquote></li>
+      <li><a href="https://www.youtube.com/watch?v=rDjrOaoHz9s">Fail faster (via Extra Credits)</a></li>
+      <li><a href="https://www.ibm.com/think/topics/shift-left-testing"></a></li>
+      <li><a href="https://github.com/resources/articles/what-is-shift-left-testing"></a></li>
+  </li>
 
   Questionaire:
   - Who here writes software?
@@ -55,13 +60,14 @@
   - Who has used NixOS?
 
 - Table of contents:
-  - Explain
+  - about:
       - Docker
       - Git / GitHub / GitHub Actions
       - Renovate
       - Terraform
 
-  - Let's
+  - Let's…
+      - look at code to get Google Photos 
       - deploy this presentation
 
   - Actively used alternatives (mobile apps, web apps, technologies)
@@ -83,7 +89,39 @@
   ```
   - Effectively a separate PC you reconstruct from nothing
   - One lie: It's not a separate PC, but makes the mental model easy
-- Summary: No more "works on my machine"
+
+- Explain Docker Compose using a Dockerfile:
+```yml
+services:
+  db:
+    image: postgres:17.7-alpine
+    restart: unless-stopped
+    environment:
+      - POSTGRES_USER=${TTRSS_DB_USER}
+      - POSTGRES_PASSWORD=${TTRSS_DB_PASS}
+      - POSTGRES_DB=${TTRSS_DB_NAME}
+    volumes:
+      - db:/var/lib/postgresql/data
+
+  app:
+    image: cthulhoo/ttrss-fpm-pgsql-static:latest
+    restart: unless-stopped
+    volumes:
+      - app:/var/www/html
+      - plugins-volume:/var/www/html/tt-rss/plugins.local
+    depends_on:
+      - db
+    environment:
+      - TTRSS_DB_USER=${TTRSS_DB_USER}
+      - TTRSS_DB_PASS=${TTRSS_DB_PASS}
+      - TTRSS_DB_NAME=${TTRSS_DB_NAME}
+
+volumes:
+  db:
+  app:
+```
+  [[Define which containers you want, their configuration and behaviour]]
+- Summary: No more "how can I get this running again"
 
 - Explian Git
   - Git: Versionized code repositories 
@@ -121,7 +159,7 @@
         - name: Run the tests
           run: npm test -- --coverage
   ```
-- Summary: No more "tests work on my machine"
+- Summary: No more "I don't have time for that"
 
 ^ 9 min ^
 
@@ -152,7 +190,7 @@
 
   If I'm feeling bold:
   [renovate-autoupdate]
-- Summary: No more "I can't keep up with updates"
+- Summary: No more "I'll forget what to up with updates"
 
 ^ 4 min ^
 
@@ -185,30 +223,58 @@
   
     - deliberately break production by changing IP:
       - open actions and see plan and apply
-- Summary: 
+- Summary: No more "Why do I need this again?"
 
 ^ 6 min ^
 
 #### TODO: Timing
+- Let's look at how I host my Google Photos alternative:
+  - https://github.com/mahn-ke/photos-by-vincent
+  [[DON'T BROWSE INTO THESE: Not a whole lot in there; we have:
+  - the repo itself
+  - the GitHub actions
+  - renovate file
+  - github workflows for actions
+  ]]
+  [[BROWSE ONLY INTO:
+  service: empty for now
+  infrastructure: subdomain
+  ]]
 - Let's deploy this presentation:
-  - https://github.com/mahn-ke/repos/tree/main/infrastructure -> open `service.tf`
-  - change to subdomain
-  - open actions tab
-  - see that terraform wants to create a repo
-  - creates a file
-  - collapse section
-  - explain why used
+  - https://github.com/mahn-ke/repos/tree/8838dbd39cf994f98cf2b72ff33cc8a4d0655f2c -> open `service.tf`
+  [[CAN'T EDIT, THIS IS INTENDED, CLICK TO NEXT RUN]]
+  https://github.com/mahn-ke/repos/actions/runs/20119341776
+  [[BROWSE ONLY INTO:
+  1. open plan
+  2. show repo gets created: https://github.com/mahn-ke/repos/actions/runs/20119341776/job/57735951862#step:8:584
+  3. I still want to approve things: https://github.com/mahn-ke/repos/actions/runs/20119341776/job/57735951862#step:8:625
+  4. I want my subdomain: https://github.com/mahn-ke/repos/actions/runs/20119341776/job/57735951862#step:8:1473
+  ]]
 
-  - What do I want
+- What does this give me:
   - Ideally after 1 line of code and dumping the existing code...
+  - automatic version updates for non-breaking changes
+    - emails if they fail
   - automated backups
     - 7 latest daily
     - 4 latest weekly
     - 12 latest monthly
     - 1 per year
   - one-click restores
-  - automatic version updates for non-breaking changes
-    - emails if they fail
+
+- About simple restores...
+- 1 click
+- 1 point in time
+- 1 confirmation
+- 1 backup of the "broken" state for investigation
+- 1 process for deploying after a change or a restore
+  [[
+    1. Upload an image to https://github.com/mahn-ke/photos-by-vincent/tree/main; take [renovate_details
+    2. Browse to restore: https://github.com/mahn-ke/photos-by-vincent/actions/workflows/autogenerated-restore.yml ]]
+    3. Restore to time before image upload
+    4. Explain steps
+  ]]
+ 
 
 - A few words on Nix(OS)
   - Explain Nix
@@ -218,6 +284,7 @@
     - Imagine Terraform for your system; with bootable ISOs
     - Show ISO build of it
 
+- 
 
 - On Alternatives:
 - Paperless [paperless]

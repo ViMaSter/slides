@@ -1,186 +1,358 @@
 <!doctype html>
 <html lang="en">
-	<head>
-		<meta charset="utf-8">
-		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 
-		<title>reveal.js</title>
+        <title>reveal.js</title>
 
-		<link rel="stylesheet" href="dist/reset.css">
-		<link rel="stylesheet" href="dist/reveal.css">
-		<link rel="stylesheet" href="dist/theme/black.css">
+        <link rel="stylesheet" href="dist/reset.css">
+        <link rel="stylesheet" href="dist/reveal.css">
+        <link rel="stylesheet" href="dist/theme/black.css">
 
-		<!-- Theme used for syntax highlighted code -->
-		<link rel="stylesheet" href="plugin/highlight/monokai.css">
-		<style>
-			a {
-				color: #FF7F00 !important;
-			}
-			section {
-				background: rgb(42 43 45) rgb(22, 24, 28) !important;
-			}
-		</style>
-	</head>
-	<body>
-		<div class="reveal">
-			<div class="slides">
-				<section data-background="hsl(26deg 76% 5%)">
-					<h1>Reducing Toil</h1>
-					<p>
-						<a href="https://sre.google/sre-book/eliminating-toil">Reducing toil (SRE Book)</a>
-					</p>
-					<blockquote>
-						If a human operator needs to touch your system during normal operations, you have a bug. The definition of normal changes as your systems grow.<br>
-						<small>— Carla Geisser, Google SRE</small>
-					</blockquote>
-				</section>
-				<section>
-					<h2>Goals 'n Gotchas</h2>
-					<section>
-						<h3>Offer convenience while controlling data at rest</h3>
-						<p>
-							as long as I don't run my own ISP,<br />I won't control data in transit (CCCIX? 👀)
-						</p>
-					</section>
-					<section>
-						<h3>for 1 person using this</h3>
-					</section>
-					<section>
-						<h3>on 1 physical compute instance server</h3>
-					</section>
-					<section><br>
-						<h3>while running Windows</h3>
-						<ul>
-							<li>Yes, I know.</li>
-							<li>First project was an interface between an MMO I've played and Discord</li>
-							<li>Required Windows and on-board GPU</li>
-							<li>Plenty of PowerShell, WSL hacks</li>
-						</ul>
-					</section>
-					<section>
-						<h3>with CI/CD on GitHub.com</h3>
-					</section>
-					<section>
-						<h3>and per-service database instances</h3>
-						<ul>
-							<li>containerized postgres is not great</li>
-							<li>upgrade overhead</li>
-							<li>compute overhead</li>
-						</ul>
-					</section>
-					<section>
-						<h3>that keep running during backups</h3>
-						<ul>
-							<li>Opposes <a href="https://www.postgresql.org/docs/current/backup-file.html">the official PostgreSQL docs</a></li>
-							<li>Fine when restoring to same binary</li>
-							<li>not fine when upgrading Postgres / migrate</li>
-							<li style="white-space: nowrap;">Upgrades require manual labor anyway so ¯\_(ツ)_/¯</li>
-						</ul>
-					</section>
-				</section>
-				<section>
-					<h2>Status quo</h2>
-					<section>
-						<h2>Where am I right now?</h2>
-					</section>
-					<section>
-						<h3>One-line service onboarding</h3>
-						<ol>
-							<li style="white-space: nowrap;">Add <code><span style="color: #90caf9;">[service-name]</span></code> to <a href="https://github.com/mahn-ke/repos">github.com/mahn-ke/repos</a></li>
-							<li>Wait 2 min</li>
-							<li>
-								Receive 
-								<ul>
-									<li>
-										<span>GitHub repo that takes docker-compose.yml</span>
-									</li>
-									<li>
-										<span style="white-space: nowrap; color: #90caf9;">https://<code>[service-name]</code>.by.vincent.mahn.ke/</span> serving first port
-									</li>
-									<li>
-										<span>Auto-renewing free SSL Certificate</span>
-									</li>
-									<li>Automated backups of docker volumes...</li>
-								</ul>
-							</li>
-						</ol>
-					</section>
-					<section>
-						<h3>Backups</h3>
-						<ul>
-							<li>1 of last day</li>
-							<li>7 of last week</li>
-							<li>4 of last month</li>
-							<li>12 of last year</li>
-						</ul>
-						<br /><br />
-						<ul style="font-size: 80%;">
-							<li style="white-space: nowrap;">Oldest backup is deleted when new backup is created</li>
-							<li style="white-space: nowrap;">Ability to manually create "tagged backups"<br /> before risky operations</li>
-						</ul>
-					</section>
-					<section>
-						<h3>...that can actually be restored</h3>
-						<ol>
-							<li>Input timestamp of backup</li>
-							<li>See which backup will be restored and approve</li>
-							<li>Wait 5 min</li>
-							<li>Service serves specified backup</li>
-						</ol>
-					</section>
-				</section>
-				<section>
-					<h2>Inventory (subdomains)</h2>
-					<section>
-						<ol>
-							<li>SSO (Keycloak)</li>
-							<li>Terraform backend (via PostgreSQL)</li>
-							<li>Uptime monitoring (Uptime Kuma)</li>
-							<li>Digital document management (Paperless-Ngx)</li>
-							<li>Personal cloud storage (Nextcloud)</li>
-							<li>Push notifications (Gotify)</li>
-							<li>Photo management (Immich)</li>
-							<li>RSS feed (Tiny Tiny RSS)</li>
-						</ol>
-					</section>
-					<section>
-						<ol start="9">
-							<li>IRC bouncer (znc)</li>
-							<li>Matrix server (Synapse)</li>
-							<li>Media server (Jellyfin)</li>
-							<li>TeamViewer alternative (RustDesk)</li>
-							<li>Logging sink (Seq)</li>
-						</ol>
-					</section>
-				</section>
-				<section>
-					<h2 style="white-space: nowrap;">Inventory (Node.js scriplets)</h2>
-					<section>
-						<ol>
-							<li>Backup trigger</li>
-							<li>Folding-at-home watchdog</li>
-							<li>Game releases .ical generator</li>
-							<li>MyFitnessPal + FitX -> Google Sheet exporter</li>
-						</ol>
-					</section>
-				</section>
-			</div>
-		</div>
+        <!-- Theme used for syntax highlighted code -->
+        <link rel="stylesheet" href="plugin/highlight/monokai.css">
+        <style>
+            a {
+                color: #FF7F00 !important;
+            }
+            section {
+                background: rgb(42 43 45) rgb(22, 24, 28) !important;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="reveal">
+            <div class="slides">
+                <section>
+                    <section>
+                        <h1>It all starts with a problem...</h1>
+                    </section>
+                    <section>
+                        <img src="assets/magazines.png">
+                    </section>
+                    <section>
+                        <img src="assets/0_screenfun.png">
+                    </section>
+                    <section>
+                        <img src="assets/1_problem.png">
+                    </section>
+                </section>
+                <section>
+                    <section>
+                        <h1>It all starts with a problem...</h1>
+                    </section>
+                    <section>
+                        <img src="assets/2_youtube.png">
+                    </section>
+                    <section>
+                        <img src="assets/3_adblock.png">
+                    </section>
+                    <section>
+                        <img src="assets/4_mail.png">
+                    </section>
+                </section>
+                <section>
+                    <section>
+                        <h1>That's why I'm here.</h1>
+                    </section>
+                    <section>
+                        <img src="assets/gitlab.png">
+                    </section>
+                    <section>
+                        <h1>That's great.<br />If that's my job.</h1>
+                    </section>
+                </section>
+                <section data-background="hsl(26deg 76% 7%)">
+                    <h1 style="width: 100%;margin-top: -1em"><span style="font-size: 0.3em; position: relative; bottom: -1em;">(a practical guide to)</span><br/>Service automation:<br />Maintenance at scale</h1>
+                </section>
+                <section>
+                    <h2>Standing on the shoulders of giants</h2>
+                    <section>
+                        <div style="display: flex; justify-content: space-around; align-items: center;">
+                            <img src="assets/sre.png" style="height: 50vh;" />
+                            <div style="width: 50vw;">
+                                <p>
+                                    <a href="https://sre.google/sre-book/eliminating-toil">Reducing toil (SRE Book)</a>
+                                </p>
+                                <blockquote style="text-align: justify; width: 100%;">
+                                    If a human operator needs to touch your system during normal operations, you have a bug. The definition of normal changes as your systems grow.<br>
+                                    <small>— Carla Geisser, Google SRE</small>
+                                </blockquote>
+                            </div>
+                        </div>
+                    </section>
+                    <section>
+                        <img src="assets/extracredits.jpg" style="height: 50vh;" /><br />
+                        <a href="https://www.youtube.com/watch?v=rDjrOaoHz9s">Fail Faster (via Extra Credits)</a>
+                    </section>
+                    <section>
+                        <div style="display: flex; justify-content: space-around; align-items: center; margin-top: 1.5em">
+                            <div style="width: 40vw;">
+                                <img src="assets/ibm.png" />
+                                <a href="https://www.youtube.com/watch?v=rDjrOaoHz9s">Shift-left testing, defined<br />(via ibm.com)</a>
+                            </div>
+                            <div style="width: 40vw;">
+                                <img src="assets/shift-left.png" />
+                                <a href="https://www.youtube.com/watch?v=rDjrOaoHz9s">What is shift left?<br />(via GitHub.com)</a>
+                            </div>
+                        </div>
+                    </section>
+                </section>
+                <section>
+                    <h2>What's the plan?</h2>
+                    <div style="font-size: 1em; display: flex; justify-content: space-between; align-items: center; gap: 2em;">
+                        <div style="width: 50%;">
+                            <ul class="toc">
+                                <li>about:
+                                    <ul>
+                                        <li>Docker</li>
+                                        <li>Git / GitHub / GitHub Actions</li>
+                                        <li>Renovate</li>
+                                        <li>Terraform</li>
+                                    </ul><br/>
+                                <li>Let's...
+                                    <ul>
+                                        <li>look at FOSS Google Photos</li>
+                                        <li>deploy this presentation</li>
+                                    </ul>
+                                </li>
+                            </ul>
+                        </div>
+                        <ul style="width: 40%;" class="toc">
+                            <li>Actively used alternatives:
+                                <ul>
+                                    <li>Mobile apps</li>
+                                    <li>Web apps</li>
+                                    <li>Web services</li>
+                                </ul><br /><br /><br />
+                            </li>
+                            <li>A few words on Nix(OS)</li>
+                        </ul>
+                    </div>
+                </section>
+                <section>
+                    <h2>about: docker</h2>
+                    <section>
+                        A file named <pre style="display: inline;">Dockerfile</pre>
+                        <pre><code data-trim data-noescape>
+                        FROM node:25-alpine
 
-		<script src="dist/reveal.js"></script>
-		<script src="plugin/notes/notes.js"></script>
-		<script src="plugin/markdown/markdown.js"></script>
-		<script src="plugin/highlight/highlight.js"></script>
-		<script>
-			// More info about initialization & config:
-			// - https://revealjs.com/initialization/
-			// - https://revealjs.com/config/
-			Reveal.initialize({
-				hash: true,
+                        WORKDIR /app
+                        COPY ./ /app
 
-				// Learn about plugins: https://revealjs.com/plugins/
-				plugins: [ RevealMarkdown, RevealHighlight, RevealNotes ]
-			});
-		</script>
-	</body>
+                        RUN npm ci
+
+                        CMD ["npm", "run", "start"]
+                        </code></pre>
+                    </section>
+                    <section>
+                        A file named <pre style="display: inline;">docker-compose.yml</pre>
+                        <pre><code data-trim data-noescape>
+services:
+  db:
+    image: postgres:17.7-alpine
+    restart: unless-stopped
+    environment:
+      - POSTGRES_USER=${TTRSS_DB_USER}
+      - POSTGRES_PASSWORD=${TTRSS_DB_PASS}
+    volumes:
+      - db:/var/lib/postgresql/data
+
+  app:
+    image: cthulhoo/ttrss-fpm-pgsql-static:latest
+    restart: unless-stopped
+    volumes:
+      - app:/var/www/html
+      - plugins-volume:/var/www/html/tt-rss/plugins.local
+    depends_on:
+      - db
+    environment:
+      - TTRSS_DB_USER=${TTRSS_DB_USER}
+      - TTRSS_DB_PASS=${TTRSS_DB_PASS}
+
+volumes:
+  db:
+  app:
+                        </code></pre>
+                    </section>
+                    <section>
+                        <h1>No more<br />"how do I start<br/>this again?"</h1>
+                    </section>
+                </section>
+                <section>
+                    <h2>about: git</h2>
+                    <section>
+                        <h1>
+                            Versionized code repositories
+                        </h1>
+                    </section>
+                </section>
+                <section>
+                    <h2>about: GitHub</h2>
+                    GitHub: One (of many) providers to offer storing these
+                    <img src="assets/github.png" />
+                </section>
+                <section>
+                    <h2>about: GitHub Actions</h2>
+                    <section><br /><br />
+                        Free* computers <br />
+                        <img src="assets/github_actions.png" />
+                    </section>
+                    <section>
+                        A file named <pre style="display: inline;">/.github/workflows/build.yml</pre>
+                        <pre><code data-trim data-noescape>
+name: Build and test
+
+on:
+  - push
+
+jobs:
+  build:
+  runs-on: ubuntu-latest
+  strategy:
+    matrix:
+      node: ['lts/*', 'latest']
+       
+  steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        
+      - name: Set up Node.js ${{ matrix.node }}
+        uses: actions/setup-node@v6
+        with:
+          node-version: ${{ matrix.node }}
+     
+      - name: Install dependencies
+        run: npm ci
+     
+      - name: Build the project
+        run: npm run build
+    
+      - name: Run the tests
+        run: npm test -- --coverage
+                        </code></pre>
+                    </section>
+                    <section>
+                        <img src="assets/actions_detail.png">
+                    </section>
+                    <section>
+                        <h1>No more<br />"I don't have<br/>time for that."</h1>
+                    </section>
+                </section>
+                <section>
+                    <h2>about: Renovate</h2>
+                    <section>
+                        A file named <pre style="display: inline;">/.renovate.json</pre>
+                        <pre><code data-trim data-noescape>
+  {
+    "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+    "extends": [
+      "config:recommended"
+    ]
+  }
+                        </code></pre>
+                        followed by
+
+
+<pre><code data-trim data-noescape>
+$ npx renovate
+</code></pre>
+results in...
+                    </section>
+                    <section>
+                        Pull Requests! <br />
+                        <img src="assets/renovate.png">
+                    </section>
+                    <section>
+                        <br /><img src="assets/renovate_details.png" style="height: 75vh">
+                    </section>
+                    <section>
+                        <br />
+                        Supports just a few providers... <br />
+                        
+                        <p style="font-size: 0.7em">artifactory, aws-eks-addon, aws-machine-image, aws-rds, azure-bicep-resource, azure-pipelines-tasks, azure-tags, bazel, bitbucket-server-tags, bitbucket-tags, bitrise, buildpacks-registry, cdnjs, clojure, conan, conda, cpan, crate, custom, dart, dart-version, deb, deno, devbox, docker, dotnet-version, endoflife-date, flutter-version, forgejo-releases, forgejo-tags, galaxy, galaxy-collection, git-refs, git-tags, gitea-releases, gitea-tags, github-release-attachments, github-releases, github-runners, github-tags, gitlab-packages, gitlab-releases, gitlab-tags, glasskube-packages, go, golang-version, gradle-version, hackage, helm, hermit, hex, hexpm-bob, java-version, jenkins-plugins, jsr, kubernetes-api, maven, nextcloud, node-version, npm, nuget, orb, packagist, pod, puppet-forge, pypi, python-version, repology, rpm, ruby-version, rubygems, sbt-package, sbt-plugin, terraform-module, terraform-provider, typst, unity3d, unity3d-packages</p>
+                        <img style="position: absolute;bottom: -1.7em;left: 8.8em;height: 2em;transform: rotateZ(-17deg);" src="assets/thatsme.png">
+                    </section>
+                    <section>
+                        <p>If you're feeling bold...</p>
+                        <img src="assets/renovate-autoupdate.png" style="height: 65vh" />
+                    </section>
+                    <section>
+                        <h1>No more<br />"What do I need<br/>to keep track of?"</h1>
+                    </section>
+                </section>
+                <section>
+                    <h2>about: Terraform</h2>
+                    <section>
+                        <p><b>Declarative</b> programming, rather than <b>imperative</b></p>
+                        <p>Describe what you <b>want to have</b>, not <b>how you get</b> there</p>
+                    </section>
+                    <section>
+                        <div style="display: flex; justify-content: space-around; align-items: flex-start;">
+                            <div style="width: 75%;"><b>Imperative</b>
+                            <pre><code data-trim data-noescape>
+FROM node:25-alpine
+
+WORKDIR /app
+COPY ./ /app
+
+RUN npm ci
+
+CMD ["npm", "run", "start"]
+                            </code></pre></div>
+                            <div style="width: 100%;"><b>Declarative</b>
+                            <pre><code data-trim data-noescape>
+services:
+  db:
+    image: postgres:17.7-alpine
+    restart: unless-stopped
+    environment:
+      - POSTGRES_USER=${TTRSS_DB_USER}
+      - POSTGRES_PASSWORD=${TTRSS_DB_PASS}
+    volumes:
+      - db:/var/lib/postgresql/data
+                            </code></pre></div>
+                        </div>
+                    </section>
+                    <section>
+                        <br /><img src="assets/renovate_details.png" style="height: 75vh">
+                    </section>
+                    <section>
+                        <br />
+                        Supports just a few providers... <br />
+                        
+                        <p style="font-size: 0.7em">artifactory, aws-eks-addon, aws-machine-image, aws-rds, azure-bicep-resource, azure-pipelines-tasks, azure-tags, bazel, bitbucket-server-tags, bitbucket-tags, bitrise, buildpacks-registry, cdnjs, clojure, conan, conda, cpan, crate, custom, dart, dart-version, deb, deno, devbox, docker, dotnet-version, endoflife-date, flutter-version, forgejo-releases, forgejo-tags, galaxy, galaxy-collection, git-refs, git-tags, gitea-releases, gitea-tags, github-release-attachments, github-releases, github-runners, github-tags, gitlab-packages, gitlab-releases, gitlab-tags, glasskube-packages, go, golang-version, gradle-version, hackage, helm, hermit, hex, hexpm-bob, java-version, jenkins-plugins, jsr, kubernetes-api, maven, nextcloud, node-version, npm, nuget, orb, packagist, pod, puppet-forge, pypi, python-version, repology, rpm, ruby-version, rubygems, sbt-package, sbt-plugin, terraform-module, terraform-provider, typst, unity3d, unity3d-packages</p>
+                        <img style="position: absolute;bottom: -1.7em;left: 8.8em;height: 2em;transform: rotateZ(-17deg);" src="assets/thatsme.png">
+                    </section>
+                    <section>
+                        <p>If you're feeling bold...</p>
+                        <img src="assets/renovate-autoupdate.png" style="height: 65vh" />
+                    </section>
+                    <section>
+                        <h1>No more<br />"What do I need<br/>to keep track of?"</h1>
+                    </section>
+                </section>
+            </div>
+        </div>
+
+        <script src="dist/reveal.js"></script>
+        <script src="plugin/notes/notes.js"></script>
+        <script src="plugin/markdown/markdown.js"></script>
+        <script src="plugin/highlight/highlight.js"></script>
+        <script>
+            // More info about initialization & config:
+            // - https://revealjs.com/initialization/
+            // - https://revealjs.com/config/
+            Reveal.initialize({
+                hash: true,
+                width: 1280,
+                height: 720,
+
+
+                // Learn about plugins: https://revealjs.com/plugins/
+                plugins: [ RevealMarkdown, RevealHighlight, RevealNotes ]
+            });
+        </script>
+    </body>
 </html>
