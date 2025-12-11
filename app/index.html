@@ -113,7 +113,7 @@
                                     </ul><br/>
                                 <li>Let's...
                                     <ul>
-                                        <li>look at FOSS Google Photos</li>
+                                        <li>look at OSS Google Photos</li>
                                         <li>deploy this presentation</li>
                                     </ul>
                                 </li>
@@ -313,24 +313,139 @@ services:
     volumes:
       - db:/var/lib/postgresql/data
                             </code></pre></div>
-                        </div>
                     </section>
                     <section>
-                        <br /><img src="assets/renovate_details.png" style="height: 75vh">
+                        Let's say I want a subdomain imperatively...<br />
+                        Oh hey, my provider has <a href="https://kas.all-inkl.com/schnittstelle/dokumentation/phpdoc/packages/API%20Funktionen.html">an API for that!</a>
                     </section>
                     <section>
-                        <br />
-                        Supports just a few providers... <br />
-                        
-                        <p style="font-size: 0.7em">artifactory, aws-eks-addon, aws-machine-image, aws-rds, azure-bicep-resource, azure-pipelines-tasks, azure-tags, bazel, bitbucket-server-tags, bitbucket-tags, bitrise, buildpacks-registry, cdnjs, clojure, conan, conda, cpan, crate, custom, dart, dart-version, deb, deno, devbox, docker, dotnet-version, endoflife-date, flutter-version, forgejo-releases, forgejo-tags, galaxy, galaxy-collection, git-refs, git-tags, gitea-releases, gitea-tags, github-release-attachments, github-releases, github-runners, github-tags, gitlab-packages, gitlab-releases, gitlab-tags, glasskube-packages, go, golang-version, gradle-version, hackage, helm, hermit, hex, hexpm-bob, java-version, jenkins-plugins, jsr, kubernetes-api, maven, nextcloud, node-version, npm, nuget, orb, packagist, pod, puppet-forge, pypi, python-version, repology, rpm, ruby-version, rubygems, sbt-package, sbt-plugin, terraform-module, terraform-provider, typst, unity3d, unity3d-packages</p>
-                        <img style="position: absolute;bottom: -1.7em;left: 8.8em;height: 2em;transform: rotateZ(-17deg);" src="assets/thatsme.png">
+                            <pre style="height: 75vh"><code data-trim data-noescape>
+                                $api = new KASApi($username, $password);
+                                $subdomains = $api->getSubdomains();
+                                $domainId = null;
+                                foreach ($subdomains as $subdomain) {
+                                    if ($subdomain->name === 'presentation') {
+                                        $domainId = $subdomain->id;
+                                        break;
+                                    }
+                                }
+                                if ($domainId === null) {
+                                    $api->createSubdomain('presentation', 'A', '88.99.215.101');
+                                    exit 0;
+                                }
+
+                                if ($subdomain->type === 'A' && $subdomain->target === '88.99.215.101') {
+                                    exit 0;
+                                }
+
+                                $api->upsertSubdomain($domainId, 'presentation', 'A', '88.99.215.101');
+                            </code></pre>
                     </section>
                     <section>
-                        <p>If you're feeling bold...</p>
-                        <img src="assets/renovate-autoupdate.png" style="height: 65vh" />
+                            <pre><code data-trim data-noescape>
+      resource "allinkl_dns" "subdomain" {
+        zone_host   = "mahn.ke"
+        record_type = "A"
+        record_name = "presentation"
+        record_data = "88.99.215.101"
+      }
+                            </code></pre>
+                            <pre class="fragment"><code data-trim data-noescape>
+      $ terraform plan
+                            </code></pre>
                     </section>
                     <section>
-                        <h1>No more<br />"What do I need<br/>to keep track of?"</h1>
+                            <pre><code data-trim data-noescape>
+      $ terraform plan
+                            </code></pre>
+                            <pre class="fragment" style="height: 20em"><code data-trim data-noescape class="language-bash">
+allinkl_dns.subdomain: Refreshing state...
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  ~ update in-place
+
+Terraform will perform the following actions:
+
+  # allinkl_dns.subdomain will be updated in-place
+  ~ resource "allinkl_dns" "subdomain" {
+      ~ last_updated = "Friday, 05-Dec-25 04:02:04 UTC" -> (known after apply)
+      ~ record_data  = "1.2.3.4" -> "88.99.215.101"
+        # (5 unchanged attributes hidden)
+    }
+
+Plan: 0 to add, 1 to change, 0 to destroy.
+                            </code></pre>
+                    </section>
+                    <section>
+                            This seems too good to be true, so...<br />
+                            <br />
+                            <i style="font-style: italic;">I just happen to have <a href="https://github.com/mahn-ke/ttrss-by-vincent/blob/main/infrastructure/subdomain.tf">an example</a>!</i>
+                    </section>
+                    <section>
+                        <h1>No more<br />"Why do I need<br/>this again?"</h1>
+                    </section>
+                </section>
+                <section>
+                    <h2>A few words on Nix</h2>
+                    <section>
+                        <p>Remember Terraform? Imagine this for every tool you need.</p>
+                        <pre><div
+        style="color: #cccccc;background-color: #1f1f1f;font-family: 'Fira Mono Bold', Consolas, 'Courier New', monospace, Menlo, Monaco, 'Courier New', monospace;"><span style="color: #cccccc;">{ </span><span style="color: #9cdcfe;">pkgs</span><span
+            style="color: #cccccc;"> </span><span style="color: #d4d4d4;">?</span><span
+            style="color: #cccccc;"> </span><span style="color: #dcdcaa;">import</span><span
+            style="color: #cccccc;"> </span><span style="color: hsl(17, 47%, 64%);">&lt;nixpkgs&gt;</span><span
+            style="color: #cccccc;"> {} }:</span><br /><br /><span style="color: #9cdcfe;">pkgs</span><span
+            style="color: #d4d4d4;">.</span><span style="color: #9cdcfe;">mkShell</span><span
+            style="color: #cccccc;"> {</span><br /><span style="color: #cccccc;">  </span><span
+            style="color: #9cdcfe;">buildInputs</span><span style="color: #cccccc;"> </span><span
+            style="color: #d4d4d4;">=</span><span style="color: #cccccc;"> [</span><br /><span
+            style="color: #cccccc;">    </span><span style="color: #9cdcfe;">vscode-with-extensions</span><span
+            style="color: #cccccc;"> </span><span style="color: #f44747;">=</span><span
+            style="color: #cccccc;"> </span><span style="color: #9cdcfe;">pkgs</span><span
+            style="color: #d4d4d4;">.</span><span style="color: #9cdcfe;">vscode-with-extensions</span><span
+            style="color: #d4d4d4;">.</span><span style="color: #9cdcfe;">override</span><span
+            style="color: #cccccc;"> {</span><br /><span style="color: #cccccc;">          </span><span style="color: #9cdcfe;">vscodeExtensions</span><span
+            style="color: #cccccc;"> </span><span style="color: #d4d4d4;">=</span><span
+            style="color: #cccccc;"> </span><span style="color: #569cd6;">with</span><span
+            style="color: #cccccc;"> </span><span style="color: #9cdcfe;">pkgs</span><span
+            style="color: #d4d4d4;">.</span><span style="color: #9cdcfe;">vscode-extensions</span><span
+            style="color: #cccccc;">; [</span><br /><span style="color: #cccccc;">              </span><span style="color: #9cdcfe;">ms-vscode</span><span style="color: #d4d4d4;">.</span><span
+            </span><span style="color: #9cdcfe;">ms-vscode</span><span style="color: #d4d4d4;">.</span><span
+            style="color: #9cdcfe;">vscode-typescript-next</span><br /><span style="color: #cccccc;">              </span><span style="color: #9cdcfe;">esbenp</span><span style="color: #d4d4d4;">.</span><span
+            style="color: #9cdcfe;">prettier-vscode</span><br /><span style="color: #cccccc;">          ];</span><br /><span style="color: #cccccc;">    }</span><br /><span style="color: #cccccc;">    </span><span
+            style="color: #9cdcfe;">pkgs</span><span style="color: #d4d4d4;">.</span><span
+            style="color: #9cdcfe;">nodejs_22</span><br /><span style="color: #cccccc;">  ];</span><br /><span
+            style="color: #cccccc;">}</span></div></pre>
+    <pre><code data-trim data-noescape class="language-crystal">
+    $ nix-shell
+    </code></pre>
+                    </section>
+                    <section>
+                        <h2>Imagine if you could build entire bootable systems with that...</h2>
+    <pre class="fragment"><code data-trim data-noescape class="language-crystal">
+    $ nixos-generate --format iso --configuration ./myimage.nix -o result
+    </code></pre>
+                    <p class="fragment">👀</p>
+                    </section>
+                </section>
+                <section>
+                    <h2>OSS Web Alternatives</h2>
+                    <section>
+                        <main style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1em; font-size: 0.8em;">
+                            <a href="assets/immich.png">Google Photos -><br />immich</a>
+                            <a href="assets/nextcloud.png">Google Drive -><br />Nextcloud</a>
+                            <a href="assets/mails.png">GMail -><br />all-inkl</a>
+                            <a href="assets/wger.png">FitX -><br />wger</a>
+                            <a href="assets/rustdesk.png">TeamViewer -><br />RustDesk</a>
+                            <a href="assets/ttrss.png">Twitter -><br />Tiny Tiny RSS</a>
+                            <a href="assets/uptimekuma.png">Statuspage (Atlassian) -><br />UptimeKuma</a>
+                            <a href="assets/portainer.png">Heroku / AWS -><br />Portainer</a>
+                            <a href="assets/glitchtip.png">Sentry -><br />glitchtip</a>
+                            <a href="assets/seq.png">Elasticsearch/Kibana -><br />Seq</a>
+                            <a href="assets/gotifier.png">Firebase -><br />gotifier</a>
+                            <a href="assets/keycloak.png">Single Sign-On -><br />Keycloak</a>
+                        </main>
                     </section>
                 </section>
             </div>

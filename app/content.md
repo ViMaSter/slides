@@ -219,7 +219,7 @@ volumes:
 
       - `terraform apply`
 
-    - In action: https://github.com/mahn-ke/repos/blob/main/infrastructure/modules/subdomain/infrastructure/subdomain.tf#L5-L10
+    - In action: https://github.com/mahn-ke/ttrss-by-vincent/blob/main/infrastructure/subdomain.tf
   
     - deliberately break production by changing IP:
       - open actions and see plan and apply
